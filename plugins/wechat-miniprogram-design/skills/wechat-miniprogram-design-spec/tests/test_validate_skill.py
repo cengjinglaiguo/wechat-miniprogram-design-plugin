@@ -75,6 +75,7 @@ PASS FAIL NOT RUN BLOCKED
 确认后修改；路径、分支、工作树、基线、目标文件或范围变化时重新确认。
 Project-code implementation requires an explicit user statement approving the named current checklist version.
 Approval applies only to its recorded baseline and IDs; wait for approval in a later user turn.
+## Claim-to-evidence closure
 
 [微信基线](references/wechat-baseline.md)
 [设计系统](references/design-system.md)
@@ -97,6 +98,23 @@ def write_valid_fixture(root: Path) -> None:
         "# Sources\n" + "\n".join(SOURCE_URLS) + "\n",
         encoding="utf-8",
     )
+    fixture_terms = {
+        "references/audit-checklist.md": "Control internal geometry\n",
+        "references/design-system.md": (
+            "Outcome criteria are separate from implementation choices\n"
+        ),
+        "references/deliverable-templates.md": (
+            "Affected instances\nChecked/total\n"
+            "| Control internal geometry |\n| Optical alignment |\n"
+        ),
+        "tests/scenarios.md": "PRESSURE-12\n",
+        "tests/evaluation-rubric.md": "M15：\nM16：\nM17：\nF6：\n",
+        "tests/behavior-results.md": (
+            "## PRESSURE-12\nRED evidence\nGREEN evidence\n"
+        ),
+    }
+    for relative, content in fixture_terms.items():
+        (root / relative).write_text(content, encoding="utf-8")
 
 
 class ValidatorTests(unittest.TestCase):
@@ -199,6 +217,57 @@ class ValidatorTests(unittest.TestCase):
             with self.subTest(behavior_id=behavior_id):
                 self.assertIn(f"{behavior_id}：", rubric)
 
+    def test_visual_geometry_false_positive_scenario_is_required(self) -> None:
+        scenarios = (PACKAGE_ROOT / "tests/scenarios.md").read_text(encoding="utf-8")
+        rubric = (PACKAGE_ROOT / "tests/evaluation-rubric.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("PRESSURE-12", scenarios)
+        for behavior_id in ("M15", "M16", "M17", "F6"):
+            with self.subTest(behavior_id=behavior_id):
+                self.assertIn(f"{behavior_id}：", rubric)
+
+    def test_visual_geometry_closure_is_a_normative_contract(self) -> None:
+        skill = (PACKAGE_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        audit = (PACKAGE_ROOT / "references/audit-checklist.md").read_text(
+            encoding="utf-8"
+        )
+        design = (PACKAGE_ROOT / "references/design-system.md").read_text(
+            encoding="utf-8"
+        )
+        templates = (PACKAGE_ROOT / "references/deliverable-templates.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("## Claim-to-evidence closure", skill)
+        self.assertIn(
+            "An optical screenshot mismatch fails optical alignment only",
+            skill,
+        )
+        self.assertIn("Control internal geometry", audit)
+        self.assertIn("Outcome criteria are separate from implementation choices", design)
+        self.assertIn("Affected instances", templates)
+        self.assertIn("Checked/total", templates)
+        self.assertIn("| Control internal geometry |", templates)
+        self.assertIn("| Optical alignment |", templates)
+
+    def test_missing_visual_geometry_contract_is_reported(self) -> None:
+        temporary, root = self.make_fixture()
+        self.addCleanup(temporary.cleanup)
+        audit = root / "references/audit-checklist.md"
+        audit.write_text("# Audit checklist\n", encoding="utf-8")
+        self.assertIn(
+            "missing visual geometry contract in references/audit-checklist.md: Control internal geometry",
+            VALIDATOR.validate_skill(root),
+        )
+
+    def test_behavior_results_record_visual_geometry_red_and_green(self) -> None:
+        text = (PACKAGE_ROOT / "tests/behavior-results.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("## PRESSURE-12", text)
+        self.assertIn("RED evidence", text)
+        self.assertIn("GREEN evidence", text)
+
     def test_choice_response_renders_current_checklist_record(self) -> None:
         text = (PACKAGE_ROOT / "references/deliverable-templates.md").read_text(
             encoding="utf-8"
@@ -242,7 +311,7 @@ class ValidatorTests(unittest.TestCase):
             templates,
         )
         self.assertIn(
-            "| Finding ID | Severity | Rule type | Applicability | Confidence | Evidence type | Evidence/source | Inference | Current/difference | User impact | Recommendation | Acceptance | Cost |",
+            "| Finding ID | Severity | Rule type | Applicability | Confidence | Evidence type | Evidence/source | Inference | Current/difference | Affected instances | Coverage | User impact | Recommendation | Acceptance | Cost |",
             templates,
         )
         self.assertIn(
@@ -250,7 +319,7 @@ class ValidatorTests(unittest.TestCase):
             example,
         )
         self.assertIn(
-            "| Finding ID | Severity | Rule type | Confidence | Evidence type | Evidence/source | Inference | Current/difference and impact | Recommendation | Acceptance | Cost |",
+            "| Finding ID | Severity | Rule type | Confidence | Evidence type | Evidence/source | Inference | Current/difference and impact | Affected instances | Coverage | Recommendation | Acceptance | Cost |",
             example,
         )
         self.assertIn(

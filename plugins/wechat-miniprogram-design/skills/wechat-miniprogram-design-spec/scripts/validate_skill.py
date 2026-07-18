@@ -50,6 +50,27 @@ AUTHORIZATION_CONTRACT_TERMS = (
     "wait for approval in a later user turn",
 )
 
+VISUAL_GEOMETRY_CONTRACT_TERMS = {
+    "SKILL.md": ("## Claim-to-evidence closure",),
+    "references/audit-checklist.md": ("Control internal geometry",),
+    "references/design-system.md": (
+        "Outcome criteria are separate from implementation choices",
+    ),
+    "references/deliverable-templates.md": (
+        "Affected instances",
+        "Checked/total",
+        "| Control internal geometry |",
+        "| Optical alignment |",
+    ),
+    "tests/scenarios.md": ("PRESSURE-12",),
+    "tests/evaluation-rubric.md": ("M15：", "M16：", "M17：", "F6："),
+    "tests/behavior-results.md": (
+        "## PRESSURE-12",
+        "RED evidence",
+        "GREEN evidence",
+    ),
+}
+
 DISCOVERY_KEYWORDS = (
     "wechat mini program", "ui", "design", "design token", "screenshot",
     "audit", "vant", "weui", "tdesign", "wxml", "wxss", "webview", "skyline",
@@ -143,6 +164,16 @@ def validate_skill(root: Path) -> list[str]:
     for term in AUTHORIZATION_CONTRACT_TERMS:
         if term not in skill_text:
             errors.append(f"missing versioned authorization contract: {term}")
+    for relative, terms in VISUAL_GEOMETRY_CONTRACT_TERMS.items():
+        path = root / relative
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        for term in terms:
+            if term not in text:
+                errors.append(
+                    f"missing visual geometry contract in {relative}: {term}"
+                )
 
     link_targets = {target.split("#", 1)[0] for target in LINK_RE.findall(skill_text)}
     for relative in DIRECT_LINKS:

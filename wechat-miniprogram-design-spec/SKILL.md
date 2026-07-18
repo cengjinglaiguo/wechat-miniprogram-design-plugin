@@ -66,6 +66,14 @@ The rule-type field contains exactly one canonical value: `平台强制`, `官�
 
 Never promote official guidance, a library default, or aesthetic preference to a platform mandate. Never invent code, runtime, device, performance, screenshot, or legal evidence.
 
+## Claim-to-evidence closure
+
+A claim such as “全部修复”, “同类控件均通过”, or an unqualified `PASS` requires a coverage ledger: component family, every applicable page/selector/instance, relevant state and environment, `checked/total`, executed acceptance, and evidence pointer. A sampled control, container rectangle, or static style declaration cannot be extrapolated to untested siblings.
+
+Keep outcome proof separate from implementation choices. `min-height`, `line-height`, Flex/Grid, padding, or an added label wrapper may help implement alignment, but none alone proves rendered text/icon alignment. When internal content geometry applies, report its proof separately from touch-target size, overflow, and container bounds; use the control/content-group measurement and optical-review procedure in the [audit checklist](references/audit-checklist.md).
+
+Newer or higher-fidelity evidence supersedes a conflicting earlier conclusion. A runtime screenshot or measured result that contradicts `PASS` reopens the finding immediately. Mark each affected proof layer `FAIL`, `NOT RUN`, or `BLOCKED` until the named acceptance and sibling regression scope are executed again.
+
 ## Exact three-output contract
 
 Render these three slots, in this order, in the current response in every mode. This includes forced-choice or “what will you do next?” prompts: the response contains the current records, not only a promise to produce them later. If a slot or field has no available content, write **未知** or **不适用** and the reason; do not omit it.
@@ -112,7 +120,9 @@ Every verification layer uses exactly one state. The state cell contains only th
 - `NOT RUN`: the check did not run; state why.
 - `BLOCKED`: a tool, permission, device, data, or external condition prevented it; state the blocker.
 
-Report separate rows for static rules, build/compile, runtime/interaction, visual comparison, multi-size/environment, accessibility/elderly, privacy/permission, performance, and regression/scope. Include command/tool, environment, evidence, and acceptance per row. Static or Python tests cannot prove DevTools compile, device behavior, visual parity, or release readiness. If DevTools or a device was unavailable, those layers are `NOT RUN` or `BLOCKED`, never `PASS`.
+Report separate rows for static rules, build/compile, runtime/interaction, control internal geometry, optical alignment, visual comparison, multi-size/environment, accessibility/elderly, privacy/permission, performance, and regression/scope. Include command/tool, environment, evidence, acceptance per row. Static or Python tests cannot prove DevTools compile, device behavior, internal content geometry, optical alignment, visual parity, or release readiness. If DevTools or a device was unavailable, those layers are `NOT RUN` or `BLOCKED`, never `PASS`.
+
+An optical screenshot mismatch fails optical alignment only. It does not by itself fail runtime/interaction when no interaction was executed; that row remains `NOT RUN` or `BLOCKED`. Likewise, an interaction result cannot prove geometry or optical alignment.
 
 Regression/scope is `NOT RUN` unless a named scope or regression check actually ran and its evidence met a stated acceptance criterion.
 
@@ -137,6 +147,7 @@ Regression/scope is `NOT RUN` unless a named scope or regression check actually 
 | Unknown screenshot geometry | Preserve visible relationships; no precise pixel-to-`rpx` claim. |
 | Existing Vant/WeUI/TDesign | Inspect local version and mappings; do not migrate by popularity. |
 | Only static tests ran | Static may be `PASS`; unrun runtime/visual layers are `NOT RUN` or `BLOCKED`. |
+| One control or CSS rule passed | Inventory siblings; internal geometry and optical alignment remain separate proof rows. |
 
 ## Red flags and common mistakes
 
@@ -146,6 +157,8 @@ Regression/scope is `NOT RUN` unless a named scope or regression check actually 
 - “TDesign is more active, so replace Vant.” Popularity is not compatibility evidence.
 - “The screenshot width equals 750rpx.” Unknown screenshot geometry cannot prove that mapping.
 - “Tests passed, so everything passed.” Proof layers cannot substitute for one another.
+- “The button is 44px and has `line-height`, so its label is centered.” Container size and CSS presence do not prove rendered content geometry.
+- “One sampled pill passed, so all pills passed.” Universal claims require `checked/total` coverage and no conflicting newer evidence.
 - A Toast is not a substitute for loading, empty, error, and result states.
 - Hard-coded capsule/safe-area/device values are not an environment strategy.
 - Accessibility, privacy, and performance checks do not replace legal review or real measurements.

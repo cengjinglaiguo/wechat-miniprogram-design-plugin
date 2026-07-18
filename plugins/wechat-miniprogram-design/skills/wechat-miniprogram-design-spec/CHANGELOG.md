@@ -1,10 +1,14 @@
 # Changelog
 
-## 0.1.3 - 2026-07-18
+## 0.1.3 - 2026-07-19
 
 - Added contextual HTML/CSS browser-prototype routing when the artifact is explicitly intended for a native WeChat Mini Program.
 - Added a source-audit contract that reports the complete Plugin-prefixed Skill identity and actual loaded `SKILL.md` path.
 - Kept generic website and screenshot work outside this Skill unless WeChat Mini Program context is explicit.
+- Added component-family coverage ledgers with named instances, variants, environments, and `checked/total` evidence.
+- Split control internal geometry and optical alignment from touch-target, overflow, static, and general visual proof.
+- Added evidence supersession: newer conflicting runtime or visual evidence reopens an older PASS.
+- Added PRESSURE-12 and validator/rubric gates for the vertical-label false-positive regression.
 
 ## 0.1.2 - 2026-07-17
 

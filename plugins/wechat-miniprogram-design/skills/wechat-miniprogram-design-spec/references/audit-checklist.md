@@ -6,7 +6,7 @@
 2. **Evidence baseline:** record configuration, local versions, renderer, navigation/TabBar mode, screenshots/design geometry, runtime state, device scope, existing changes, and unknowns.
 3. **Sources and rule types:** refresh mutable official claims; label platform mandates, official guidance, project rules, library defaults, and professional recommendations separately.
 4. **Primary task and hierarchy:** trace entry, current location, main action, return/recovery, endpoint, information order, and competing CTA.
-5. **Components and states:** inspect navigation, form, list, search, selection, dialog, action sheet, feedback, loading, empty, error, success, danger, undo/recovery (撤销/恢复), permission, and unsupported states.
+5. **Components and states:** inspect navigation, form, list, search, selection, dialog, action sheet, feedback, loading, empty, error, success, danger, undo/recovery (撤销/恢复), permission, unsupported states, and internal content geometry for every applicable control family.
 6. **System risks:** compatibility, accessibility/elderly, privacy/permissions, performance, content extremes, library boundaries, and regression scope.
 7. **Deliverables:** produce all three slots and a versioned checklist; wait for explicit approval before project-code writes.
 8. **After approved implementation:** run the preflight and record the nine proof layers without substituting one for another.
@@ -66,6 +66,19 @@ If any prerequisite is missing:
 - express acceptance as relationship/structure checks at a declared runtime size;
 - request the smallest missing evidence needed for pixel-level comparison; device identity alone does not establish the target environment.
 
+## Control internal geometry
+
+Before claiming a component family is fixed, inventory every applicable page, selector/component, instance, content variant, interaction state, target environment, and text scale. Record `checked/total`; a sample never stands for untested siblings.
+
+Use two independent proof channels when applicable:
+
+1. **Measured geometry:** capture the rendered control rectangle and the complete text/icon content-group rectangle. Evaluate `dy = abs(centerY(content_group_rect) - centerY(control_rect))`, horizontal center when the design requires it, top/bottom padding symmetry, line-box clipping, and icon-label group alignment. Bind any numeric tolerance to the approved project acceptance and declared runtime/DPR/text scale; do not present a fixed tolerance as a platform mandate.
+2. **Optical review:** inspect current runtime screenshots for baseline/font optical bias, native-control rendering, clipping, and states that geometric centers do not settle. Record the artifact, visible region, environment, and reviewer conclusion.
+
+If bare text inside a native `button` has no separately measurable rectangle, measured geometry is `NOT RUN` or `BLOCKED` until a legitimate runtime measurement or approved instrumented wrapper exists. A screenshot can still make optical alignment `FAIL`; it cannot make the missing geometry measurement silently `PASS`.
+
+Outcome criteria are implementation-independent. Flex/Grid, `line-height`, padding, or a `.button-label` wrapper are candidate fixes, not proof and not universal requirements. After one defect is found, sweep the same component family across every named sibling page/selector and reopen any older conflicting PASS.
+
 ## Accessibility and elderly checks
 
 - Actionable icons, images, and non-native controls have meaningful labels/ARIA semantics.
@@ -100,4 +113,4 @@ If any prerequisite is missing:
 
 ## Completion check
 
-Before reporting completion, confirm all three deliverables exist, the current checklist version is named, approval was explicit and still valid, writes match approved IDs/files, and every proof row uses only `PASS`, `FAIL`, `NOT RUN`, or `BLOCKED` with evidence or reason.
+Before reporting completion, confirm all three deliverables exist, the current checklist version is named, approval was explicit and still valid, writes match approved IDs/files, every universal claim has complete `checked/total` coverage, no newer evidence contradicts the conclusion, and every proof row uses only `PASS`, `FAIL`, `NOT RUN`, or `BLOCKED` with evidence or reason.

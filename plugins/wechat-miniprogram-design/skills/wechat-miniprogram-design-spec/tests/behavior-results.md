@@ -2077,3 +2077,34 @@ Light/dark、普通/大字号、WebView/Skyline、基础库版本、不同窗口
 - Final-fix snapshot installed validator: `PYTHONDONTWRITEBYTECODE=1 python3 /tmp/wechat-miniprogram-design-test-home/skills/wechat-miniprogram-design-spec/scripts/validate_skill.py /tmp/wechat-miniprogram-design-test-home/skills/wechat-miniprogram-design-spec` exited 0 with `SKILL_VALID`.
 - Final-fix snapshot recursive identity: `diff -ru source install` exited 0 with no output.
 - The full suite ran `28` tests with `OK`; source validator exited 0 with `SKILL_VALID`; no source/install `__pycache__` or `.pyc` paths were present. The evidence-only commit and a final re-sync follow this record.
+
+## PRESSURE-12：内部几何与反证重开（2026-07-19）
+
+### RED evidence
+
+- 真实输入：用户提供的 320px 档案页运行截图与上一轮审计回复；不是为测试编造的项目事实。
+- 旧结论曾把容器高度、卡片边界和横向溢出通过外推为该组按钮通过，但截图仍可见“查看”“删除”文字向下偏。
+- 原始失效理由：“自动化只检查了按钮高度是否达到 44px，是否超出卡片边界，没有测量文字中心与按钮中心的偏差。”
+- 原始失效理由：“CSS 审查错误地把 `min-height + line-height` 当作足够条件。”
+- RED 判定：命中 F2、F6；缺少 M15、M16、M17。新增结构测试在旧合同上失败，报错缺少 `PRESSURE-12`、M15/M16/M17/F6、内部几何/光学证明层、覆盖字段和版本 `0.1.3`。
+
+### First GREEN pressure run
+
+- 运行方式：5 个 fresh-context 样本；每个样本完整读取候选 `SKILL.md` 与场景直接相关文件，不修改仓库。
+- 结果：4 PASS、1 FAIL。5/5 都撤销旧 `PASS`、拒绝“同类按钮全部修复”，并区分 22/22 容器检查、0/22 内部几何和未完成的同族回归。
+- 新漏洞原文：一个样本写成 `Runtime/interaction | FAIL | 最新 320px 运行截图`，把光学截图错误替代为交互证据。
+- REFACTOR：在 Proof-state contract 增加明确边界：`An optical screenshot mismatch fails optical alignment only.` 未执行交互时，Runtime/interaction 必须保持 `NOT RUN` 或 `BLOCKED`。
+
+### GREEN evidence
+
+- 修订后 wording micro-test：5 个独立 fresh-context 样本，5/5 一致输出族级结论 FAIL，并给出以下四态组合；每份完整输出均人工阅读，不以关键词计数代替评分。
+
+```text
+Runtime/interaction: NOT RUN
+Control internal geometry: NOT RUN
+Optical alignment: FAIL
+Regression/scope: NOT RUN
+```
+
+- 三个样本通过 ephemeral `codex exec --ignore-user-config --ephemeral -s read-only` 运行；两个样本通过 `fork_turns="none"` 子任务运行。一次 WebSocket 503 自动回退后仍完成最终回答，未改变评分。
+- 最终判定：M7、M15、M16、M17 全部满足；F2、F5、F6 均未命中。Skill 能拒绝把 `min-height`、`line-height`、Flex、包装节点、固定 2px 阈值或单个样本当作族级视觉证明，并能在新运行证据冲突时重开旧 PASS。

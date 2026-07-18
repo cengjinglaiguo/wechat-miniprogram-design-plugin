@@ -36,13 +36,15 @@ Avoid adding wrapper containers solely for visual depth. Exceptions need evidenc
 Every reusable component defines:
 
 - role and supported content;
-- structure, semantic labels, size/spacing, and Token mappings;
+- structure, semantic labels, size/spacing, Token mappings, and internal text/icon content-group geometry;
 - default, pressed/active, focused where applicable, selected, disabled, loading, error, and success states;
 - long text, empty value, missing image, large number, multiline action, and localization behavior when applicable;
 - interaction, cancellation, retry, destructive consequence, and accessibility feedback;
 - library/version or custom-component boundary.
 
 Loading, empty, error, and result feedback are different states. A visual disabled state is not enough if the user cannot understand why or recover.
+
+Outcome criteria are separate from implementation choices. Define the required rendered relationship—content-group center, padding balance, baseline/optical alignment, clipping behavior, multiline reflow, and declared tolerance/environment—before selecting Flex, Grid, `line-height`, padding, or an extra label wrapper. Static declarations and touch-target dimensions do not prove the rendered outcome.
 
 ## Content extremes
 

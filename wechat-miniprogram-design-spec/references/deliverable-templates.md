@@ -90,11 +90,18 @@ For a blank project, use a draft version and explicit unknowns. Do not imply an 
 - Evidence gaps: [missing fact -> affected conclusion]
 
 ## Findings
-| Finding ID | Severity | Rule type | Applicability | Confidence | Evidence type | Evidence/source | Inference | Current/difference | User impact | Recommendation | Acceptance | Cost |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Finding ID | Severity | Rule type | Applicability | Confidence | Evidence type | Evidence/source | Inference | Current/difference | Affected instances | Coverage | User impact | Recommendation | Acceptance | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ```
 
 P0/P1/P2 is impact severity. Cost is separate. If no artifact exists, write “无现状证据” and do not invent findings.
+
+For any family-wide or completion claim, add the coverage ledger below. `Checked/total` counts the named applicable instances; unknown inventory cannot be written as complete coverage.
+
+```markdown
+| Component family | Pages/selectors/instances | Variants and states | Environment/text scale | Checked/total | Internal geometry | Optical review | Conflicting newer evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+```
 
 ## 3. 改版清单
 
@@ -146,6 +153,8 @@ Any mismatch invalidates approval. Update the checklist, show the delta, and wai
 | Static rules | PASS/FAIL/NOT RUN/BLOCKED | | | |
 | Build/compile | PASS/FAIL/NOT RUN/BLOCKED | | | |
 | Runtime/interaction | PASS/FAIL/NOT RUN/BLOCKED | | | |
+| Control internal geometry | PASS/FAIL/NOT RUN/BLOCKED | | | |
+| Optical alignment | PASS/FAIL/NOT RUN/BLOCKED | | | |
 | Visual comparison | PASS/FAIL/NOT RUN/BLOCKED | | | |
 | Multi-size/environment | PASS/FAIL/NOT RUN/BLOCKED | | | |
 | Accessibility/elderly | PASS/FAIL/NOT RUN/BLOCKED | | | |
@@ -156,4 +165,4 @@ Any mismatch invalidates approval. Update the checklist, show the delta, and wai
 
 Select exactly one state per row. `NOT RUN` names why the check did not run; `BLOCKED` names the blocker. A `PASS` must name the executed check and evidence that met acceptance. Do not replace this matrix with “all passed”.
 
-The State cell contains only one exact token: `PASS`, `FAIL`, `NOT RUN`, or `BLOCKED`. Put annotations such as “仅静态范围” in Evidence or reason, never in the State cell. Regression/scope is `NOT RUN` unless a named scope/regression check was executed and its evidence met the stated acceptance.
+The State cell contains only one exact token: `PASS`, `FAIL`, `NOT RUN`, or `BLOCKED`. Put annotations such as “仅静态范围” in Evidence or reason, never in the State cell. Internal geometry does not inherit a static/container-size PASS; optical alignment does not inherit internal geometry. A screenshot mismatch can fail optical alignment but cannot fail runtime/interaction unless an interaction check actually ran. Regression/scope is `NOT RUN` unless a named scope/regression check was executed and its evidence met the stated acceptance. A newer conflicting runtime or visual artifact reopens the affected finding and proof rows.
