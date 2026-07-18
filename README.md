@@ -63,6 +63,17 @@ python3 scripts/validate_wechat_miniprogram_design_plugin.py
 
 本仓库只包含一个 Skill Plugin，不包含 MCP Server、App、Hook、账号授权或后台服务。
 
+## 参考来源与归属
+
+本 Skill 在建立规则分类、组件审查维度和组件库适配边界时，研究并整合了以下开源项目的公开设计思想与组件体系：
+
+- [Vant Weapp](https://github.com/youzan/vant-weapp)
+- [TDesign MiniProgram](https://github.com/Tencent/tdesign-miniprogram)
+- [WeUI WXSS](https://github.com/Tencent/weui-wxss)
+- [WeUI MiniProgram](https://github.com/wechat-miniprogram/weui-miniprogram)
+
+本仓库没有直接复制或打包上述项目的组件源码、图片和品牌资产，也不隶属于微信、腾讯、有赞或 TDesign。具体借鉴范围、许可证与使用边界见 [ATTRIBUTION.md](ATTRIBUTION.md)。
+
 ## License
 
 [MIT](LICENSE)
