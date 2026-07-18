@@ -32,7 +32,7 @@ EXPECTED_MARKETPLACE = {
 
 EXPECTED_PLUGIN_MANIFEST = {
     "name": "wechat-miniprogram-design",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": (
         "Evidence-based native WeChat Mini Program standards, contextual HTML/CSS "
         "prototype audits, versioned redesign checklists, and approved "

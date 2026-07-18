@@ -7,7 +7,7 @@
 要求当前 Codex CLI 支持 `codex plugin` 命令。运行：
 
 ```bash
-codex plugin marketplace add cengjinglaiguo/wechat-miniprogram-design-plugin --ref v0.1.2
+codex plugin marketplace add cengjinglaiguo/wechat-miniprogram-design-plugin --ref v0.1.3
 codex plugin add wechat-miniprogram-design@wechat-miniprogram-design-marketplace
 codex plugin list --marketplace wechat-miniprogram-design-marketplace --json
 ```
@@ -16,7 +16,7 @@ codex plugin list --marketplace wechat-miniprogram-design-marketplace --json
 
 ```text
 pluginId: wechat-miniprogram-design@wechat-miniprogram-design-marketplace
-version: 0.1.2
+version: 0.1.3
 installed: true
 enabled: true
 ```
@@ -36,6 +36,8 @@ wechat-miniprogram-design:wechat-miniprogram-design-spec
 ```
 
 该 Plugin 采用确认门：首次审查只交付“设计规范、审查报告、改版清单”，不会在同一轮直接修改项目代码。只有用户明确批准当前版本、当前基线和具体清单 ID 后，才进入实施预检。
+
+`v0.1.3` 增加控件内部几何与光学对齐的独立证明层、组件族 `checked/total` 覆盖账本，以及“新运行证据推翻旧 PASS”重开机制。按钮高度、`line-height`、Flex 或单个样本不再能单独证明同类控件全部对齐。
 
 ## 更新
 

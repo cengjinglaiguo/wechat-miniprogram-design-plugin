@@ -4,7 +4,7 @@
 
 ## 内容边界
 
-- Plugin：`wechat-miniprogram-design@0.1.2`
+- Plugin：`wechat-miniprogram-design@0.1.3`
 - Marketplace：`wechat-miniprogram-design-marketplace`
 - 人工编辑入口：仓库根目录 `wechat-miniprogram-design-spec/`
 - Plugin 镜像：`plugins/wechat-miniprogram-design/skills/wechat-miniprogram-design-spec/`
