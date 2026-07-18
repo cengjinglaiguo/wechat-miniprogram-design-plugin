@@ -1,0 +1,20 @@
+{
+  "name": "wechat-miniprogram-design-marketplace",
+  "interface": {
+    "displayName": "微信小程序设计规范"
+  },
+  "plugins": [
+    {
+      "name": "wechat-miniprogram-design",
+      "source": {
+        "source": "local",
+        "path": "./plugins/wechat-miniprogram-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

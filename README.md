@@ -1,0 +1,68 @@
+# WeChat Mini Program Design Plugin
+
+微信原生小程序设计规范与 UI 审查 Codex Plugin。覆盖 Design Token、WXML/WXSS、Vant Weapp、WeUI、TDesign MiniProgram、截图审查，以及用户明确批准改版清单后的实施与分层验证。
+
+## 安装
+
+要求当前 Codex CLI 支持 `codex plugin` 命令。运行：
+
+```bash
+codex plugin marketplace add cengjinglaiguo/wechat-miniprogram-design-plugin --ref v0.1.2
+codex plugin add wechat-miniprogram-design@wechat-miniprogram-design-marketplace
+codex plugin list --marketplace wechat-miniprogram-design-marketplace --json
+```
+
+安装结果应包含：
+
+```text
+pluginId: wechat-miniprogram-design@wechat-miniprogram-design-marketplace
+version: 0.1.2
+installed: true
+enabled: true
+```
+
+## 使用
+
+新建 Codex 任务，直接描述微信小程序设计工作。例如：
+
+```text
+请审查这个微信原生小程序结果页的 WXML/WXSS，并输出设计规范、审查报告和版本化改版清单。
+```
+
+成功路由时，实际加载身份为：
+
+```text
+wechat-miniprogram-design:wechat-miniprogram-design-spec
+```
+
+该 Plugin 采用确认门：首次审查只交付“设计规范、审查报告、改版清单”，不会在同一轮直接修改项目代码。只有用户明确批准当前版本、当前基线和具体清单 ID 后，才进入实施预检。
+
+## 更新
+
+```bash
+codex plugin marketplace upgrade wechat-miniprogram-design-marketplace
+codex plugin remove wechat-miniprogram-design@wechat-miniprogram-design-marketplace
+codex plugin add wechat-miniprogram-design@wechat-miniprogram-design-marketplace
+```
+
+## 卸载
+
+```bash
+codex plugin remove wechat-miniprogram-design@wechat-miniprogram-design-marketplace
+codex plugin marketplace remove wechat-miniprogram-design-marketplace
+```
+
+## 本地验证
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s wechat-miniprogram-design-spec/tests -p 'test_*.py'
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'
+python3 wechat-miniprogram-design-spec/scripts/validate_skill.py wechat-miniprogram-design-spec
+python3 scripts/validate_wechat_miniprogram_design_plugin.py
+```
+
+本仓库只包含一个 Skill Plugin，不包含 MCP Server、App、Hook、账号授权或后台服务。
+
+## License
+
+[MIT](LICENSE)
