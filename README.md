@@ -41,10 +41,15 @@ wechat-miniprogram-design:wechat-miniprogram-design-spec
 
 ## 更新
 
+安装命令使用固定版本标签；`marketplace upgrade` 只会刷新当前标签，不会自动切换到新标签。升级时显式替换目标版本并重装 Marketplace：
+
 ```bash
-codex plugin marketplace upgrade wechat-miniprogram-design-marketplace
+version="v0.1.3"
 codex plugin remove wechat-miniprogram-design@wechat-miniprogram-design-marketplace
+codex plugin marketplace remove wechat-miniprogram-design-marketplace
+codex plugin marketplace add cengjinglaiguo/wechat-miniprogram-design-plugin --ref "$version"
 codex plugin add wechat-miniprogram-design@wechat-miniprogram-design-marketplace
+codex plugin list --marketplace wechat-miniprogram-design-marketplace --json
 ```
 
 ## 卸载

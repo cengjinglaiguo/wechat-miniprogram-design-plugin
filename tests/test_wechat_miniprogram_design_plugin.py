@@ -22,6 +22,7 @@ PERSONAL_SKILL = Path.home() / ".codex/skills/wechat-miniprogram-design-spec"
 SYNC_SCRIPT = ROOT / "scripts/sync_wechat_miniprogram_design_plugin.py"
 VALIDATOR_SCRIPT = ROOT / "scripts/validate_wechat_miniprogram_design_plugin.py"
 PLUGIN_README = PLUGIN_ROOT / "README.md"
+PUBLIC_README = ROOT / "README.md"
 
 EXPECTED_MARKETPLACE = {
     "name": "wechat-miniprogram-design-marketplace",
@@ -940,6 +941,37 @@ class PluginReadmeTests(unittest.TestCase):
         listing = "codex plugin list --marketplace wechat-miniprogram-design-marketplace --json"
         self.assertIn(listing, update)
         self.assertLess(update.index(readd), update.index(listing))
+
+    def test_public_update_replaces_the_pinned_marketplace_ref(self) -> None:
+        text = PUBLIC_README.read_text(encoding="utf-8")
+        update = self.section(text, "更新")
+        remove_plugin = (
+            "codex plugin remove "
+            "wechat-miniprogram-design@wechat-miniprogram-design-marketplace"
+        )
+        remove_marketplace = (
+            "codex plugin marketplace remove wechat-miniprogram-design-marketplace"
+        )
+        add_marketplace = (
+            "codex plugin marketplace add "
+            "cengjinglaiguo/wechat-miniprogram-design-plugin --ref \"$version\""
+        )
+        add_plugin = (
+            "codex plugin add "
+            "wechat-miniprogram-design@wechat-miniprogram-design-marketplace"
+        )
+        self.assertIn('version="v0.1.3"', update)
+        self.assertNotIn("codex plugin marketplace upgrade", update)
+        for command in (
+            remove_plugin,
+            remove_marketplace,
+            add_marketplace,
+            add_plugin,
+        ):
+            self.assertIn(command, update)
+        self.assertLess(update.index(remove_plugin), update.index(remove_marketplace))
+        self.assertLess(update.index(remove_marketplace), update.index(add_marketplace))
+        self.assertLess(update.index(add_marketplace), update.index(add_plugin))
 
     def test_readme_documents_validated_transactional_sync_order(self) -> None:
         text = PLUGIN_README.read_text(encoding="utf-8")
