@@ -2,7 +2,7 @@
 
 ## Build the scope from project evidence
 
-Start with the minimum supported matrix, then add rows only when configuration, product scope, or user approval requires them. An untested cell stays `NOT RUN` or `BLOCKED`; it is not implicitly supported.
+Start with the minimum supported matrix, then add rows only when configuration, declared product scope, or implementation evidence requires them. An untested cell stays `NOT RUN` or `BLOCKED`; it is not implicitly supported.
 
 ### Core axes
 

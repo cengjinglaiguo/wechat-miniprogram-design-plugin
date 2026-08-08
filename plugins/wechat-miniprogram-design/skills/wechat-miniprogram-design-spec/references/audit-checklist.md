@@ -2,14 +2,14 @@
 
 ## Audit order
 
-1. **Scope and authorization:** identify mode, visual intent, absolute path/artifact, branch/worktree, baseline, target pages, and whether project writes are currently authorized.
+1. **Scope and action mode:** identify the requested outcome, mode, visual intent, absolute path/artifact, branch/worktree, baseline, target pages, and whether the task is audit-only, `AUTO-PROCEED`, or `ESCALATED`.
 2. **Evidence baseline:** record configuration, local versions, renderer, navigation/TabBar mode, screenshots/design geometry, runtime state, device scope, existing changes, and unknowns.
 3. **Sources and rule types:** refresh mutable official claims; label platform mandates, official guidance, project rules, library defaults, and professional recommendations separately.
 4. **Primary task and hierarchy:** trace entry, current location, main action, return/recovery, endpoint, information order, and competing CTA.
 5. **Components and states:** inspect navigation, form, list, search, selection, dialog, action sheet, feedback, loading, empty, error, success, danger, undo/recovery (撤销/恢复), permission, unsupported states, and internal content geometry for every applicable control family.
 6. **System risks:** compatibility, accessibility/elderly, privacy/permissions, performance, content extremes, library boundaries, and regression scope.
-7. **Deliverables:** produce all three slots and a versioned checklist; wait for explicit approval before project-code writes.
-8. **After approved implementation:** run the preflight and record the nine proof layers without substituting one for another.
+7. **Deliverables:** use all three slots for standards/audits; use the compact implementation handoff for normal requested changes. Do not ask for ceremonial approval or manufacture alternatives.
+8. **Implementation:** run preflight, implement the best-supported in-scope solution when `AUTO-PROCEED`, and record the proof layers without substituting one for another.
 
 ## Finding contract
 
@@ -55,7 +55,7 @@ Never create supporting facts to fill a template. Unknown means unknown; an unru
 
 ## Visual intent checks
 
-For screenshot parity, confirm whether the task is 还原模式 or 规范化模式. In restoration work, preserve structure, initial state, CTA, material cues, information order, and visible size relationships unless the approved checklist says otherwise.
+For screenshot parity, determine from the request and project evidence whether the task is 还原模式 or 规范化模式. In restoration work, preserve structure, initial state, CTA, material cues, information order, and visible size relationships unless the requested scope says otherwise. Ask only if both intents remain materially plausible and would produce different results.
 
 Precise pixel-to-rpx inference or conversion is prohibited unless original dimensions, scale, content bounds, and the declared target environment are all known and evidenced.
 
@@ -113,4 +113,4 @@ Outcome criteria are implementation-independent. Flex/Grid, `line-height`, paddi
 
 ## Completion check
 
-Before reporting completion, confirm all three deliverables exist, the current checklist version is named, approval was explicit and still valid, writes match approved IDs/files, every universal claim has complete `checked/total` coverage, no newer evidence contradicts the conclusion, and every proof row uses only `PASS`, `FAIL`, `NOT RUN`, or `BLOCKED` with evidence or reason.
+Before reporting completion, confirm the response shape matches the mode, the decision status is recorded, writes match the requested outcome, every universal claim has complete `checked/total` coverage, no newer evidence contradicts the conclusion, and every proof row uses only `PASS`, `FAIL`, `NOT RUN`, or `BLOCKED` with evidence or reason.

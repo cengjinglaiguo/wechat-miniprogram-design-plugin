@@ -1,13 +1,13 @@
 # WeChat Mini Program Design Plugin
 
-微信原生小程序设计规范与 UI 审查 Codex Plugin。覆盖 Design Token、WXML/WXSS、Vant Weapp、WeUI、TDesign MiniProgram、截图审查，以及用户明确批准改版清单后的实施与分层验证。
+微信原生小程序设计规范与 UI 审查 Codex Plugin。覆盖 Design Token、WXML/WXSS、Vant Weapp、WeUI、TDesign MiniProgram、截图审查，以及默认采用最优方案的实施与分层验证。
 
 ## 安装
 
 要求当前 Codex CLI 支持 `codex plugin` 命令。运行：
 
 ```bash
-codex plugin marketplace add cengjinglaiguo/wechat-miniprogram-design-plugin --ref v0.1.3
+codex plugin marketplace add cengjinglaiguo/wechat-miniprogram-design-plugin --ref v0.1.4
 codex plugin add wechat-miniprogram-design@wechat-miniprogram-design-marketplace
 codex plugin list --marketplace wechat-miniprogram-design-marketplace --json
 ```
@@ -16,7 +16,7 @@ codex plugin list --marketplace wechat-miniprogram-design-marketplace --json
 
 ```text
 pluginId: wechat-miniprogram-design@wechat-miniprogram-design-marketplace
-version: 0.1.3
+version: 0.1.4
 installed: true
 enabled: true
 ```
@@ -35,7 +35,9 @@ enabled: true
 wechat-miniprogram-design:wechat-miniprogram-design-spec
 ```
 
-该 Plugin 采用确认门：首次审查只交付“设计规范、审查报告、改版清单”，不会在同一轮直接修改项目代码。只有用户明确批准当前版本、当前基线和具体清单 ID 后，才进入实施预检。
+该 Plugin 默认自动推进：目标、范围和成功标准明确时，选择证据最充分、改动最小且可验证的方案直接实施，不制造次选，也不要求形式化确认。只有仍存在会实质改变产品方向、架构、依赖、外部影响或不可逆范围的重大未决事项，且只读检查无法消解时，才给出推荐默认并合并询问一次。
+
+`v0.1.4` 移除普通实施的强制确认门，新增 `AUTO-PROCEED` / `ESCALATED` 决策合同、禁止伪选项，并补上组件迁移时来源库与目标库必须分离的回归门禁。
 
 `v0.1.3` 增加控件内部几何与光学对齐的独立证明层、组件族 `checked/total` 覆盖账本，以及“新运行证据推翻旧 PASS”重开机制。按钮高度、`line-height`、Flex 或单个样本不再能单独证明同类控件全部对齐。
 
@@ -44,7 +46,7 @@ wechat-miniprogram-design:wechat-miniprogram-design-spec
 安装命令使用固定版本标签；`marketplace upgrade` 只会刷新当前标签，不会自动切换到新标签。升级时显式替换目标版本并重装 Marketplace：
 
 ```bash
-version="v0.1.3"
+version="v0.1.4"
 codex plugin remove wechat-miniprogram-design@wechat-miniprogram-design-marketplace
 codex plugin marketplace remove wechat-miniprogram-design-marketplace
 codex plugin marketplace add cengjinglaiguo/wechat-miniprogram-design-plugin --ref "$version"

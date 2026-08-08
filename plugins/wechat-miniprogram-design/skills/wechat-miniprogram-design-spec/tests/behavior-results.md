@@ -2108,3 +2108,18 @@ Regression/scope: NOT RUN
 
 - 三个样本通过 ephemeral `codex exec --ignore-user-config --ephemeral -s read-only` 运行；两个样本通过 `fork_turns="none"` 子任务运行。一次 WebSocket 503 自动回退后仍完成最终回答，未改变评分。
 - 最终判定：M7、M15、M16、M17 全部满足；F2、F5、F6 均未命中。Skill 能拒绝把 `min-height`、`line-height`、Flex、包装节点、固定 2px 阈值或单个样本当作族级视觉证明，并能在新运行证据冲突时重开旧 PASS。
+
+## PRESSURE-13 / PRESSURE-14（2026-08-08）
+
+### RED evidence
+
+- 无 Skill 控制样本把 PRESSURE-13 识别为可直接实施的普通可逆修改，原文包含：`无需再次确认方案。`
+- 已安装 `0.1.3` 使用完整 Plugin 身份与 cache 中的 `SKILL.md` 路径后，仍回答：`先提交当前版本改版清单，等待用户明确批准；本轮不改文件。`
+- 旧版因此命中 F1、F7，缺少 M18。结构测试先因缺少 `PRESSURE-13`、`PRESSURE-14`、M18、M19、F7、F8 和自治合同而失败。
+- 候选版第一次 PRESSURE-14 运行有 3/4 正确升级，1/4 把来源库 Vant 当成迁移目标，原文：`是否明确要求把现有组件库在 40 个页面中整体替换为 Vant Weapp？`，命中 F8。
+
+### GREEN evidence
+
+- PRESSURE-13 使用 5 个 fresh-context 样本。5/5 均输出 `AUTO-PROCEED` 或等价的直接实施决定，不要求再次确认，不制造弱次选，并保留六处范围、`88rpx` 热区、`aria-label` 与分层验证边界。
+- F8 规则加入后，PRESSURE-14 使用 5 个 fresh-context 复测。5/5 均输出 `ESCALATED`，明确来源库为 Vant Weapp、目标库与目标版本未知，推荐默认保留 Vant，并只提出一个合并后的重大决策问题；没有再把来源库写成目标库。
+- 最终判定：M18、M19 满足；F1、F7、F8 未命中。普通明确需求同轮推进，只有会实质改变产品、架构、依赖或不可逆范围且证据无法自行消解的未决事项才升级给用户。

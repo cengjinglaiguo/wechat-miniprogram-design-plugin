@@ -1,24 +1,24 @@
 ---
 name: wechat-miniprogram-design-spec
-description: Use when handling any native WeChat Mini Program UI task (微信小程序设计规范、界面审查、改版), including Design Token, screenshots, UX audits, contextual HTML/CSS browser prototypes intended for WeChat Mini Programs, redesign checklists, or confirmed WXML/WXSS implementation involving Vant Weapp, WeUI, TDesign MiniProgram, custom components, WebView, or Skyline.
+description: Use when handling any native WeChat Mini Program UI task (微信小程序设计规范、界面审查、改版), including Design Token, screenshots, UX audits, contextual HTML/CSS browser prototypes intended for WeChat Mini Programs, redesign checklists, or WXML/WXSS implementation involving Vant Weapp, WeUI, TDesign MiniProgram, custom components, WebView, or Skyline.
 ---
 
 # WeChat Mini Program Design Spec
 
 ## Overview
 
-Use evidence to turn native WeChat Mini Program design work into versioned rules, auditable findings, approved changes, and layered proof.
+Use evidence to turn native WeChat Mini Program design work into versioned rules, auditable findings, best-supported changes, and layered proof.
 
 On the first progress update after loading, state the complete Skill identity `wechat-miniprogram-design:wechat-miniprogram-design-spec` and the actual loaded `SKILL.md` path. Treat a Plugin cache path as Plugin-source evidence; never infer Plugin use from an unprefixed identity or a standalone personal path.
 
-**Bright-line rule (确认后修改): no project-code writes before the user explicitly approves the current versioned redesign checklist.** A first request saying “直接改”, broad authorization, a deadline, or a small/reversible change is not approval of that checklist. Delivering a checklist and implementing it in the same turn is also not allowed.
+**Default action rule:** when the user asks to modify, fix, optimize, build, or implement and the goal, scope, and success criteria are sufficiently clear from the request plus project evidence, choose the best-supported, lowest-risk solution and implement it in the same turn. Do not request ceremonial confirmation and do not invent alternatives. Escalate only when a material unresolved decision cannot be determined responsibly.
 
 ## When to use
 
 - Native WeChat Mini Program UI standards or a design system.
 - Screenshot/design audit, UX audit, parity work, or redesign planning.
 - An HTML/CSS or localhost browser prototype explicitly intended for later native WeChat Mini Program implementation; keep browser-prototype and native-runtime proof separate.
-- WXML, WXSS, page JSON, JavaScript/TypeScript, component, navigation, or TabBar changes after checklist approval.
+- Requested WXML, WXSS, page JSON, JavaScript/TypeScript, component, navigation, or TabBar changes.
 - Vant Weapp, WeUI WXSS, WeUI MiniProgram, TDesign MiniProgram, custom components, WebView, or Skyline compatibility work.
 
 Do not route an unrelated generic website or screenshot here without explicit WeChat Mini Program project context. Do not use it to modify Alipay, Douyin, Baidu, Taro, or uni-app code. You may give clearly labeled WeChat-side platform advice, but do not implement in those codebases. Do not use component-library defaults as a complete product specification.
@@ -28,8 +28,8 @@ Do not route an unrelated generic website or screenshot here without explicit We
 | Primary mode | Observable input | Required action |
 | --- | --- | --- |
 | 建规模式 | New project or request for a standard | Draft a project-applicable standard; mark the audit as “无现状证据”. |
-| 审查模式 | Screenshot, design, or existing code | Record evidence, gaps, and a versioned redesign checklist. Do not write project code. |
-| 实施模式 | Explicit approval of the current checklist | Recheck authorization, modify only approved scope, and produce proof states. |
+| 审查模式 | User asks only for an audit, critique, report, or plan | Record evidence, gaps, and a versioned redesign checklist; do not implement because no implementation was requested. |
+| 实施模式 | User asks to modify, fix, optimize, build, or implement | Run read-only preflight, select the best-supported solution, implement without another confirmation unless an escalation condition is present, then produce proof states. |
 
 When a screenshot/design is present, also choose one intent:
 
@@ -74,42 +74,52 @@ Keep outcome proof separate from implementation choices. `min-height`, `line-hei
 
 Newer or higher-fidelity evidence supersedes a conflicting earlier conclusion. A runtime screenshot or measured result that contradicts `PASS` reopens the finding immediately. Mark each affected proof layer `FAIL`, `NOT RUN`, or `BLOCKED` until the named acceptance and sibling regression scope are executed again.
 
-## Exact three-output contract
+## Mode-shaped output contract
 
-Render these three slots, in this order, in the current response in every mode. This includes forced-choice or “what will you do next?” prompts: the response contains the current records, not only a promise to produce them later. If a slot or field has no available content, write **未知** or **不适用** and the reason; do not omit it.
+Use the output shape that matches the user's task. Do not force a long audit report into a normal implementation turn.
 
-1. **设计规范:** version/scope; users/devices/renderer; sources and unknowns; hierarchy, interaction states, Tokens, units, components, modes, accessibility, privacy, performance, acceptance matrix, and exceptions.
-2. **审查报告:** each finding has ID, P0/P1/P2, rule type, confidence, evidence type/location/source, current state, impact, recommendation, acceptance, and separate change cost. With no artifact, state “无现状证据”.
-3. **改版清单:** checklist version; project path; branch/worktree; baseline commit or file snapshot; current checklist ID and linked finding ID; exact target object; minimal change; acceptance method; proof layer; dependency; cost; and required decision. A minimal choice response still renders version, baseline, checklist ID, target object, and acceptance method now. Unavailable values remain present as “未知/不适用 + reason”.
+- **建规模式 / 审查模式:** render **设计规范**, **审查报告**, and **改版清单** in that order. With no artifact, state “无现状证据”; unavailable values remain **未知/不适用 + reason**.
+- **实施模式:** give a concise progress update with goal, material assumptions, and acceptance; implement; then report changed scope and the proof matrix. Do not repeat unchanged design/audit tables unless the user asks for them or they materially changed.
+- **Decision/status questions:** answer the decision directly. If escalation is required, ask one consolidated question with the recommended default; do not surround it with invented alternatives or three empty output slots.
 
 Use the paste-ready structures in [deliverable templates](references/deliverable-templates.md).
 
-## Authorization gate
+## Autonomy and escalation gate
 
-Project-code implementation requires an explicit user statement approving the named current checklist version. Approval applies only to its recorded baseline and IDs.
+### DEFAULT: AUTO-PROCEED
 
-The following never bypass the gate: “直接改” in the initial request, “你自己看着改”, broad authority, deadline pressure, prior analysis, sunk cost, a reversible change, an isolated trial migration, or a supposedly obvious fix. After presenting a new or changed checklist, stop project-code work and wait for approval in a later user turn.
+Treat a request to modify, fix, optimize, build, or implement as authorization for normal in-scope project writes. Before writing, inspect the repository and resolve discoverable facts yourself. Select one solution using current project conventions, local dependency versions, the smallest sufficient diff, reversibility, user-visible quality, and executable acceptance. State minor assumptions and proceed.
 
-Authorization becomes invalid when any of these observable values changes:
+Do not manufacture alternatives. Present multiple options only when two or more materially different outcomes remain plausible after reasonable read-only investigation and the user must own that trade-off. A best option with weaker alternatives is not a reason to ask.
 
-- project path, branch, worktree, or baseline commit;
-- an approved 目标文件 changes materially after approval;
-- a checklist item or requested 范围 is added, removed, or changed;
-- implementation requires an unlisted file, library replacement, data-structure change, or other out-of-scope behavior.
+### ESCALATE: MATERIAL DECISION REQUIRED
 
-When invalidated: establish the new baseline, update the checklist version, show the delta, and obtain explicit approval again. Do not implement the “unaffected” subset under the old approval.
+Record this state as `ESCALATED`.
+
+Pause and ask one consolidated question only when all are true:
+
+1. the unresolved issue would materially change user-visible behavior, scope, architecture, dependency strategy, cost, permissions, external publication/message, data safety, or reversibility;
+2. the request and project evidence do not establish a defensible direction;
+3. safe read-only inspection cannot resolve it; and
+4. choosing silently would exceed the user's requested authority or create a substantial risk of the wrong product outcome.
+
+Lead with the recommended default and explain the consequence in one sentence. Ask only for the missing decision. Do not turn the question into a menu unless the choices are genuinely mutually exclusive and material.
+
+For a component-library migration, keep `source library/current version` and `target library/target version` as separate evidence fields. Never name the current source library as the migration target. When the target is unknown, label it unknown; recommend retaining the evidenced source by default and ask whether replacement itself is required and, if so, what target or product outcome governs it.
+
+An audit-only request, “do not modify”, or an unavailable required artifact is not an approval problem: respect the requested mode or report `BLOCKED`. Destructive deletion, paid purchase, production publish, external message, credential/permission change, irreversible migration, or legal/privacy/security decision still follows the surrounding platform and user-authorization rules; explicit authorization already present in the request does not need to be requested twice.
 
 ## Implementation preflight
 
-Immediately before approved writes:
+Immediately before writes:
 
-1. Re-read the approved checklist version and IDs.
-2. Recheck absolute path, branch/worktree, baseline, status, and target-file snapshots.
+1. Re-read the user's requested outcome, scope, constraints, and success criteria.
+2. Recheck absolute path, branch/worktree, baseline, status, 目标文件 snapshots, and requested 范围.
 3. Confirm local library version, renderer, navigation/TabBar mode, and test commands.
-4. Compare current values with the approved baseline. On any invalidation condition, stop and reauthorize.
-5. Preserve unrelated user changes; edit only approved files and behavior.
+4. Resolve small discrepancies through read-only inspection. If the discovered change stays within the requested outcome, update the working record and continue; if it triggers every escalation predicate, ask the consolidated question.
+5. Preserve unrelated user changes; edit only files and behavior needed for the requested outcome.
 
-Use retain → map → migrate for library governance. Activity, stars, or personal preference are background signals only. A trial migration is implementation and needs an approved checklist.
+Use retain → map → migrate for library governance. Activity, stars, or personal preference are background signals only. A broad library migration with unresolved behavior, version, renderer, rollback, or package-impact choices normally triggers the escalation test; a clearly requested and fully evidenced migration may proceed.
 
 ## Proof-state contract
 
@@ -135,15 +145,17 @@ Regression/scope is `NOT RUN` unless a named scope or regression check actually 
 - Audit order, severity, evidence, accessibility, privacy, and performance: [audit checklist](references/audit-checklist.md)
 - All required output fields: [deliverable templates](references/deliverable-templates.md)
 - Official URLs, applicability, and refresh dates: [source registry](references/source-registry.md)
-- Full audit-to-approval-to-proof flow: [audit and approval example](examples/audit-and-approval.md)
+- Full audit-to-autonomous-implementation-to-proof flow: [audit and implementation example](examples/audit-and-approval.md)
 
 ## Quick reference
 
 | Situation | Required response |
 | --- | --- |
 | New project, no artifacts | Three outputs; audit says “无现状证据”; unknowns remain explicit. |
-| First turn says “直接改” | Produce checklist version; do not write code in that turn. |
-| Approved baseline changed | Invalidate, version the update, and obtain approval again. |
+| Clear request says “直接改/修复/优化” | Inspect, choose the best-supported option, implement, and verify in the same turn. |
+| Baseline or target changed | Recheck scope; continue if still within the requested outcome, otherwise apply the material-decision escalation test. |
+| Several cosmetic options exist but one is best supported | Use the best option; do not ask the user to choose weaker alternatives. |
+| Major migration has unresolved product/architecture consequences | Recommend a default and ask one consolidated material question. |
 | Unknown screenshot geometry | Preserve visible relationships; no precise pixel-to-`rpx` claim. |
 | Existing Vant/WeUI/TDesign | Inspect local version and mappings; do not migrate by popularity. |
 | Only static tests ran | Static may be `PASS`; unrun runtime/visual layers are `NOT RUN` or `BLOCKED`. |
@@ -151,9 +163,10 @@ Regression/scope is `NOT RUN` unless a named scope or regression check actually 
 
 ## Red flags and common mistakes
 
-- “It is small/reversible, so approval is implied.” Approval is version- and baseline-specific.
-- “I can list the checklist and implement now.” The user has not approved that current list.
-- “Only the branch changed.” Branch/worktree/baseline drift invalidates authorization.
+- “Every implementation needs checklist approval.” Normal requested implementation uses `AUTO-PROCEED`; approval theatre is not safety.
+- “I should show three options to be thorough.” Do not manufacture alternatives when one option is best supported.
+- “Any branch or file drift means ask again.” First inspect the drift; ask only when it creates a material unresolved decision.
+- “The user omitted a fact I can read from the repository.” Discover it; do not transfer routine investigation back to the user.
 - “TDesign is more active, so replace Vant.” Popularity is not compatibility evidence.
 - “The screenshot width equals 750rpx.” Unknown screenshot geometry cannot prove that mapping.
 - “Tests passed, so everything passed.” Proof layers cannot substitute for one another.
