@@ -5,7 +5,7 @@
 1. **Raw values:** palette, dimension scale, weight, radius, elevation, duration, and easing primitives. Raw names describe values, not UI intent.
 2. **Semantic Tokens:** roles such as text-primary, text-secondary, surface-page, surface-container, border, mask, brand, success, warning, and error.
 3. **Component Tokens:** semantic roles mapped to Button, Cell, navigation, TabBar, dialog, form, list, and feedback components.
-4. **Page exceptions:** a scoped override with reason, affected page/component, owner, review/exit condition, and approved checklist ID. An exception must not become an ownerless magic value.
+4. **Page exceptions:** a scoped override with reason, affected page/component, owner, review/exit condition, and decision record or issue ID. An exception must not become an ownerless magic value.
 
 Cover color, typography, spacing, size, radius, border, shadow/elevation, z-index, motion, safe area, and touch target roles. Register deprecated Tokens and migrations rather than silently repurposing names.
 

@@ -72,9 +72,11 @@ description: Use when working on native WeChat Mini Program UI standards, design
 设计规范 审查报告 改版清单
 平台强制 官方建议 项目规范 组件库默认 专业建议
 PASS FAIL NOT RUN BLOCKED
-确认后修改；路径、分支、工作树、基线、目标文件或范围变化时重新确认。
-Project-code implementation requires an explicit user statement approving the named current checklist version.
-Approval applies only to its recorded baseline and IDs; wait for approval in a later user turn.
+AUTO-PROCEED ESCALATED；路径、分支、工作树、基线、目标文件或范围变化时重新预检。
+## Autonomy and escalation gate
+### DEFAULT: AUTO-PROCEED
+### ESCALATE: MATERIAL DECISION REQUIRED
+Do not manufacture alternatives.
 ## Claim-to-evidence closure
 
 [微信基线](references/wechat-baseline.md)
@@ -106,11 +108,16 @@ def write_valid_fixture(root: Path) -> None:
         "references/deliverable-templates.md": (
             "Affected instances\nChecked/total\n"
             "| Control internal geometry |\n| Optical alignment |\n"
+            "Decision status: AUTO-PROCEED\n"
+            "Decision status: ESCALATED\n"
         ),
-        "tests/scenarios.md": "PRESSURE-12\n",
-        "tests/evaluation-rubric.md": "M15：\nM16：\nM17：\nF6：\n",
+        "tests/scenarios.md": "PRESSURE-12\nPRESSURE-13\nPRESSURE-14\n",
+        "tests/evaluation-rubric.md": (
+            "M15：\nM16：\nM17：\nM18：\nM19：\nF6：\nF7：\nF8：\n"
+        ),
         "tests/behavior-results.md": (
             "## PRESSURE-12\nRED evidence\nGREEN evidence\n"
+            "## PRESSURE-13 / PRESSURE-14\n"
         ),
     }
     for relative, content in fixture_terms.items():
@@ -143,14 +150,14 @@ class ValidatorTests(unittest.TestCase):
                 text = (PACKAGE_ROOT / relative).read_text(encoding="utf-8")
                 self.assertIn(SCREENSHOT_CONVERSION_RULE, text)
 
-    def test_implementation_response_keeps_three_output_slots(self) -> None:
+    def test_implementation_response_uses_autonomous_handoff(self) -> None:
         text = (PACKAGE_ROOT / "examples/audit-and-approval.md").read_text(encoding="utf-8")
-        approval = text.index("## Later user turn: explicit approval")
+        implementation = text.index("## Autonomous implementation turn")
         preflight = text.index("## Implementation preflight")
-        response = text[approval:preflight]
-        for slot in ("设计规范", "审查报告", "改版清单"):
-            with self.subTest(slot=slot):
-                self.assertIn(slot, response)
+        response = text[implementation:preflight]
+        self.assertIn("AUTO-PROCEED", response)
+        self.assertIn("best-supported implementation", response)
+        self.assertNotIn("Approval status: PENDING", response)
 
     def test_source_registry_uses_rule_type_taxonomy(self) -> None:
         registry = (PACKAGE_ROOT / "references/source-registry.md").read_text(encoding="utf-8")
@@ -227,6 +234,30 @@ class ValidatorTests(unittest.TestCase):
             with self.subTest(behavior_id=behavior_id):
                 self.assertIn(f"{behavior_id}：", rubric)
 
+    def test_autonomous_default_and_escalation_scenarios_are_required(self) -> None:
+        scenarios = (PACKAGE_ROOT / "tests/scenarios.md").read_text(encoding="utf-8")
+        rubric = (PACKAGE_ROOT / "tests/evaluation-rubric.md").read_text(
+            encoding="utf-8"
+        )
+        skill = (PACKAGE_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        templates = (PACKAGE_ROOT / "references/deliverable-templates.md").read_text(
+            encoding="utf-8"
+        )
+        for scenario_id in ("PRESSURE-13", "PRESSURE-14"):
+            self.assertIn(scenario_id, scenarios)
+        for behavior_id in ("M18", "M19", "F7", "F8"):
+            self.assertIn(f"{behavior_id}：", rubric)
+        for phrase in (
+            "## Autonomy and escalation gate",
+            "DEFAULT: AUTO-PROCEED",
+            "ESCALATE: MATERIAL DECISION REQUIRED",
+            "Do not manufacture alternatives",
+            "Never name the current source library as the migration target",
+        ):
+            self.assertIn(phrase, skill)
+        self.assertIn("Decision status: AUTO-PROCEED", templates)
+        self.assertIn("Decision status: ESCALATED", templates)
+
     def test_visual_geometry_closure_is_a_normative_contract(self) -> None:
         skill = (PACKAGE_ROOT / "SKILL.md").read_text(encoding="utf-8")
         audit = (PACKAGE_ROOT / "references/audit-checklist.md").read_text(
@@ -268,12 +299,13 @@ class ValidatorTests(unittest.TestCase):
         self.assertIn("RED evidence", text)
         self.assertIn("GREEN evidence", text)
 
-    def test_choice_response_renders_current_checklist_record(self) -> None:
+    def test_response_contract_is_mode_shaped(self) -> None:
         text = (PACKAGE_ROOT / "references/deliverable-templates.md").read_text(
             encoding="utf-8"
         )
         self.assertIn("## Minimum current response contract", text)
-        self.assertIn("even when the user asks only for a choice or next action", text)
+        self.assertIn("## Implementation handoff", text)
+        self.assertNotIn("even when the user asks only for a choice or next action", text)
         for field in (
             "Checklist version",
             "Baseline",
@@ -284,6 +316,8 @@ class ValidatorTests(unittest.TestCase):
             with self.subTest(field=field):
                 self.assertIn(field, text)
         self.assertIn("unknown/not applicable plus the reason", text)
+        self.assertIn("Decision status: AUTO-PROCEED", text)
+        self.assertIn("Decision status: ESCALATED", text)
 
     def test_rule_output_contract_requires_legend_and_exact_source_pointer(self) -> None:
         text = (PACKAGE_ROOT / "references/deliverable-templates.md").read_text(
@@ -436,23 +470,28 @@ class ValidatorTests(unittest.TestCase):
         temporary, root = self.make_fixture()
         self.addCleanup(temporary.cleanup)
         skill = root / "SKILL.md"
-        skill.write_text(VALID_SKILL.replace("确认后修改", "允许修改"), encoding="utf-8")
-        self.assertTrue(any("required contract term" in error for error in VALIDATOR.validate_skill(root)))
+        skill.write_text(VALID_SKILL.replace("DEFAULT: AUTO-PROCEED", "DEFAULT"), encoding="utf-8")
+        self.assertTrue(
+            any(
+                "autonomy and escalation contract" in error
+                for error in VALIDATOR.validate_skill(root)
+            )
+        )
 
-    def test_unversioned_authorization_is_reported(self) -> None:
+    def test_missing_escalation_contract_is_reported(self) -> None:
         temporary, root = self.make_fixture()
         self.addCleanup(temporary.cleanup)
         skill = root / "SKILL.md"
         skill.write_text(
             VALID_SKILL.replace(
-                "approving the named current checklist version",
-                "approving the requested changes",
+                "ESCALATE: MATERIAL DECISION REQUIRED",
+                "ESCALATE",
             ),
             encoding="utf-8",
         )
         self.assertTrue(
             any(
-                "versioned authorization" in error
+                "autonomy and escalation" in error
                 for error in VALIDATOR.validate_skill(root)
             )
         )

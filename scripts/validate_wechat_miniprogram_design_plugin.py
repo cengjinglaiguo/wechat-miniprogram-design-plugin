@@ -32,10 +32,10 @@ EXPECTED_MARKETPLACE = {
 
 EXPECTED_PLUGIN_MANIFEST = {
     "name": "wechat-miniprogram-design",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "description": (
         "Evidence-based native WeChat Mini Program standards, contextual HTML/CSS "
-        "prototype audits, versioned redesign checklists, and approved "
+        "prototype audits, versioned redesign checklists, and autonomous "
         "implementation workflows."
     ),
     "author": {"name": "cengjinglaiguo"},
@@ -46,11 +46,11 @@ EXPECTED_PLUGIN_MANIFEST = {
     "skills": "./skills/",
     "interface": {
         "displayName": "微信小程序设计规范",
-        "shortDescription": "微信原生小程序设计系统、审查与确认后实施",
+        "shortDescription": "微信原生小程序设计系统、审查与最优方案实施",
         "longDescription": (
             "为微信原生小程序制定通用设计规范和 Design Token，审查 WXML、WXSS、截图或"
-            "明确用于小程序的 HTML/CSS 原型，输出版本化改版清单，并仅在用户确认后"
-            "实施和分层验证。"
+            "明确用于小程序的 HTML/CSS 原型，输出版本化改版清单，默认采用最优方案"
+            "直接实施并分层验证，仅在重大未决事项时询问。"
         ),
         "developerName": "cengjinglaiguo",
         "category": "Creativity",
@@ -59,7 +59,7 @@ EXPECTED_PLUGIN_MANIFEST = {
             "为微信原生小程序制定通用设计规范和 Design Token。",
             "审查现有 WXML/WXSS、截图或明确用于微信小程序的 HTML/CSS 原型，"
             "并给出版本化改版清单。",
-            "按已确认改版清单实施并输出分层验证结果。",
+            "按最优方案直接实施明确需求，并输出分层验证结果。",
         ],
         "brandColor": "#07C160",
     },

@@ -1,10 +1,10 @@
 # Deliverable templates
 
-Use all three templates in order. Keep a slot even when it is not applicable; state the reason. Only save these to the project when the user asks for files.
+Use all three audit templates in order for 建规模式 or 审查模式. For implementation and decision turns, use the compact records below. Only save these to the project when the user asks for files.
 
 ## Minimum current response contract
 
-Render the three current slots even when the user asks only for a choice or next action. A minimally filled response contains the current record now; a promise to create a checklist later is not the checklist record.
+Render the three current slots when the user asks for a standard, audit, report, or redesign plan. Do not force them into a normal implementation, status, or decision response.
 
 ```markdown
 ## 1. 设计规范
@@ -19,10 +19,31 @@ Render the three current slots even when the user asks only for a choice or next
 - Checklist ID: [current stable ID, or unknown/not applicable plus the reason]
 - Target object: [exact file/page/artifact, or unknown/not applicable plus the reason]
 - Acceptance method: [measurable check, or unknown/not applicable plus the reason]
-- Approval status: PENDING
+- Decision status: AUTO-PROCEED or ESCALATED
 ```
 
-These fields are required in the current response for blank projects, screenshot-only work, and forced-choice answers. More detailed templates below expand this minimum record.
+These fields are required for blank-project standards and screenshot/code audits. More detailed templates below expand this audit record.
+
+## Implementation handoff
+
+```markdown
+- Decision status: AUTO-PROCEED
+- Goal and scope: [requested outcome + exact project/page]
+- Material assumptions: [only assumptions that affect implementation]
+- Best-supported implementation: [one chosen direction + evidence basis]
+- Changed files/behavior: [actual diff scope]
+- Verification: [executed proof rows and honest NOT RUN/BLOCKED rows]
+- Remaining material risk: [none, or exact unresolved risk]
+```
+
+Do not list weaker alternatives. If the task instead meets every escalation predicate, stop before writes and use:
+
+```markdown
+- Decision status: ESCALATED
+- Recommended default: [one direction]
+- Material consequence: [why silent choice would be unsafe or out of scope]
+- Required question: [one consolidated question containing only the missing decision]
+```
 
 ## Rule classification and evidence contract
 
@@ -112,28 +133,29 @@ For any family-wide or completion claim, add the coverage ledger below. `Checked
 - Branch/worktree: [value]
 - Baseline commit or file snapshot: [value]
 - Existing uncommitted changes: [scope]
-- Approval status: PENDING
-- Invalidation: path, branch/worktree, baseline, target-file, item, or scope change requires a new version and approval.
+- Decision status: [AUTO-PROCEED / ESCALATED]
+- Scope check: path, branch/worktree, baseline, target-file, item, or scope changes are inspected; continue when they remain inside the requested outcome, escalate only when they create a material unresolved decision.
 
-| Checklist ID | Finding ID | Target files/pages | Minimal change | Acceptance | Proof layer | Dependency | Cost | User decision |
+| Checklist ID | Finding ID | Target files/pages | Minimal change | Acceptance | Proof layer | Dependency | Cost | Decision basis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Implementation requires explicit approval of this exact version. Presenting it does not authorize same-turn project-code writes.
+`AUTO-PROCEED` authorizes same-turn implementation of the requested, evidenced scope. `ESCALATED` stops writes until the one material question is answered.
 ```
 
 Every item needs a stable ID, exact target object, measurable acceptance, dependency, cost, and decision. A library trial/migration must name source/target versions, mappings, renderer/base-library risks, rollback, and files.
 
-## Approval record and implementation preflight
+## Decision record and implementation preflight
 
 ```markdown
-## Approval record
+## Decision record
 - Checklist version: [version]
-- Approved IDs: [IDs]
-- User statement: [verbatim explicit approval]
-- Approval turn/time: [record]
+- Decision status: [AUTO-PROCEED / ESCALATED]
+- Requested IDs/scope: [IDs or exact objective]
+- User statement: [verbatim request]
+- Decision basis: [project evidence + why implementation proceeds or escalates]
 
 ## Preflight
-| Field | Approved baseline | Current value | Match? | Evidence |
+| Field | Recorded baseline | Current value | In scope? | Evidence |
 | --- | --- | --- | --- | --- |
 | Absolute path | | | | |
 | Branch/worktree | | | | |
@@ -143,7 +165,7 @@ Every item needs a stable ID, exact target object, measurable acceptance, depend
 | Local library/renderer | | | | |
 ```
 
-Any mismatch invalidates approval. Update the checklist, show the delta, and wait for explicit approval again.
+Resolve routine mismatches through inspection and update the record. Escalate only when the mismatch changes direction, authority, cost, safety, reversibility, or another material product outcome and the evidence cannot resolve it.
 
 ## Post-implementation proof matrix
 

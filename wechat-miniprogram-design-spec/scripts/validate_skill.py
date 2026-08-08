@@ -40,14 +40,15 @@ REQUIRED_SKILL_TERMS = (
     "建规模式", "审查模式", "实施模式", "还原模式", "规范化模式",
     "设计规范", "审查报告", "改版清单",
     "平台强制", "官方建议", "项目规范", "组件库默认", "专业建议",
-    "PASS", "FAIL", "NOT RUN", "BLOCKED", "确认后修改",
+    "PASS", "FAIL", "NOT RUN", "BLOCKED", "AUTO-PROCEED", "ESCALATED",
     "路径", "分支", "工作树", "基线", "目标文件", "范围",
 )
 
-AUTHORIZATION_CONTRACT_TERMS = (
-    "explicit user statement approving the named current checklist version",
-    "Approval applies only to its recorded baseline and IDs",
-    "wait for approval in a later user turn",
+AUTONOMY_CONTRACT_TERMS = (
+    "## Autonomy and escalation gate",
+    "DEFAULT: AUTO-PROCEED",
+    "ESCALATE: MATERIAL DECISION REQUIRED",
+    "Do not manufacture alternatives",
 )
 
 VISUAL_GEOMETRY_CONTRACT_TERMS = {
@@ -66,6 +67,20 @@ VISUAL_GEOMETRY_CONTRACT_TERMS = {
     "tests/evaluation-rubric.md": ("M15：", "M16：", "M17：", "F6："),
     "tests/behavior-results.md": (
         "## PRESSURE-12",
+        "RED evidence",
+        "GREEN evidence",
+    ),
+}
+
+AUTONOMY_CONTRACT_FILES = {
+    "references/deliverable-templates.md": (
+        "Decision status: AUTO-PROCEED",
+        "Decision status: ESCALATED",
+    ),
+    "tests/scenarios.md": ("PRESSURE-13", "PRESSURE-14"),
+    "tests/evaluation-rubric.md": ("M18：", "M19：", "F7：", "F8："),
+    "tests/behavior-results.md": (
+        "## PRESSURE-13 / PRESSURE-14",
         "RED evidence",
         "GREEN evidence",
     ),
@@ -161,9 +176,9 @@ def validate_skill(root: Path) -> list[str]:
     for term in REQUIRED_SKILL_TERMS:
         if term not in skill_text:
             errors.append(f"missing required contract term: {term}")
-    for term in AUTHORIZATION_CONTRACT_TERMS:
+    for term in AUTONOMY_CONTRACT_TERMS:
         if term not in skill_text:
-            errors.append(f"missing versioned authorization contract: {term}")
+            errors.append(f"missing autonomy and escalation contract: {term}")
     for relative, terms in VISUAL_GEOMETRY_CONTRACT_TERMS.items():
         path = root / relative
         if not path.is_file():
@@ -174,6 +189,14 @@ def validate_skill(root: Path) -> list[str]:
                 errors.append(
                     f"missing visual geometry contract in {relative}: {term}"
                 )
+    for relative, terms in AUTONOMY_CONTRACT_FILES.items():
+        path = root / relative
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        for term in terms:
+            if term not in text:
+                errors.append(f"missing autonomy contract in {relative}: {term}")
 
     link_targets = {target.split("#", 1)[0] for target in LINK_RE.findall(skill_text)}
     for relative in DIRECT_LINKS:

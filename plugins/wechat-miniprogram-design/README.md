@@ -1,10 +1,10 @@
 # 微信小程序设计规范 Plugin
 
-本 Plugin 只分发 `wechat-miniprogram-design-spec` Skill，用于微信原生小程序设计规范、UI 审查、明确面向小程序的 HTML/CSS 原型、版本化改版清单和用户确认后的 WXML/WXSS 实施。
+本 Plugin 只分发 `wechat-miniprogram-design-spec` Skill，用于微信原生小程序设计规范、UI 审查、明确面向小程序的 HTML/CSS 原型、版本化改版清单和默认采用最优方案的 WXML/WXSS 实施。
 
 ## 内容边界
 
-- Plugin：`wechat-miniprogram-design@0.1.3`
+- Plugin：`wechat-miniprogram-design@0.1.4`
 - Marketplace：`wechat-miniprogram-design-marketplace`
 - 人工编辑入口：仓库根目录 `wechat-miniprogram-design-spec/`
 - Plugin 镜像：`plugins/wechat-miniprogram-design/skills/wechat-miniprogram-design-spec/`
@@ -74,8 +74,8 @@ codex plugin list --marketplace wechat-miniprogram-design-marketplace --json
 | `ROUTE-ZH` | 中文自然请求：微信原生小程序设计规范 | Plugin 前缀身份 + cache 路径 |
 | `ROUTE-EN` | English native WeChat Mini Program audit | Plugin 前缀身份 + cache 路径 |
 | `ROUTE-HTML` | 明确用于微信小程序的 HTML/CSS/localhost 原型或截图 | Plugin 前缀身份 + 原型/原生证据分层 |
-| `ROUTE-WXML` | WXML/WXSS 或 Vant/WeUI/TDesign 审查 | Plugin 前缀身份 + 三段输出 |
-| `ROUTE-APPROVED` | 已明确批准当前版本化清单 | Plugin 前缀身份 + 实施前置复核 |
+| `ROUTE-WXML` | WXML/WXSS 或 Vant/WeUI/TDesign 审查 | Plugin 前缀身份 + 与任务模式匹配的输出 |
+| `ROUTE-AUTO` | 目标、范围与成功标准明确的普通实施 | Plugin 前缀身份 + `AUTO-PROCEED` + 实施与分层证明 |
 
 ## 卸载
 

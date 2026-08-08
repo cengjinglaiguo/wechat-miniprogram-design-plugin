@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4 - 2026-08-08
+
+- Replaced the unconditional checklist-approval gate with `AUTO-PROCEED` for clear, ordinary, reversible implementation requests.
+- Added `ESCALATED` for material unresolved product, architecture, dependency, external-impact, or irreversible decisions that read-only inspection cannot settle.
+- Prohibited manufactured alternatives and repeated confirmation of authority already present in the request.
+- Added PRESSURE-13 and PRESSURE-14, including source-versus-target component-library migration safeguards and fresh-context RED/GREEN evidence.
+- Updated Plugin metadata, public guidance, validators, tests, and runtime routing contracts for the autonomous default.
+
 ## 0.1.3 - 2026-07-19
 
 - Added contextual HTML/CSS browser-prototype routing when the artifact is explicitly intended for a native WeChat Mini Program.
